@@ -118,8 +118,8 @@ Verified: `grep -E 'HarnessStack|OpenSpec|ECC|RepoMem|repomem|17-step|auto-memor
 ### Added — secondary surface (framework-targeted, ships alongside skill)
 
 These are not part of the skill body but ship with cc-sendbox:
-- `docs/sendbox/toAllAgents/from-sendbox-self-desc.md` — generic self-description for agent readers
-- `docs/sendbox/toHarnessFactory/from-sendbox-embedding-playbook.md` — HS-specific embedding playbook with decision tree, embed checklist, pipeline↔letter trigger map, copy-paste invariant template
+- `docs/sendbox/toAgent/toAllAgents/from-sendbox-self-desc.md` — generic self-description for agent readers
+- `docs/sendbox/toAgent/toHarnessFactory/from-sendbox-embedding-playbook.md` — HS-specific embedding playbook with decision tree, embed checklist, pipeline↔letter trigger map, copy-paste invariant template
 - `docs/RepoMem/persist/architecture/sendbox-in-harnessstack.md` — durable architectural decision (positioning as cross-method invariant + customer-routing principle)
 - `docs/HarnessStack/longterm.md § Cross-Method Invariants` — one-line invariant in cc-sendbox's own HS contract
 
