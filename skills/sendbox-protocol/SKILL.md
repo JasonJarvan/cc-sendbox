@@ -1,6 +1,6 @@
 ---
 name: sendbox-protocol
-version: 0.4.0
+version: 0.5.0
 description: Use when multiple agents/sessions need asynchronous file-based communication across worktrees, branches, or sessions — defines directory layout, letter naming, frontmatter spec, lifecycle (burn/archive/persist), and the canonical letter types (handoff, plan-ready, greenlight, blocker, decisions, milestone-done, broadcast). Apply when designing or running multi-agent orchestration (one orchestrator + multiple implementers / subagents) and chat-synchronous coordination is insufficient. Also use when you need to write or scaffold a handoff to a role (hand off to an implementer, hand off to an orchestrator), or when a session needs to inherit / pick up a handoff letter — the skill exposes callable handoff (write) and inherit (read) verbs backed by the protocol spec.
 ---
 
@@ -271,6 +271,10 @@ Burning matched pairs together prevents "half-completed conversations" clutterin
 ### Why active sweeping (vs reactive audit)
 
 Anti-pattern #5 (rotting unburned letters) describes the *symptom*. These checkpoints are the *prevention*. An adopter who runs cleanup proactively at the two checkpoints above never accumulates rot; reactive audit becomes a backstop, not a routine.
+
+### Archive-by-default for durable-value letters
+
+Before executing a `burn` at either checkpoint, judge the letter's lasting reference value. If the content outlives its task — architecture / design research, a test plan or smoke-test manual, a durable decision record, a reusable playbook — default to **archive** instead of burn: move it to `to<receiver>/archive/` (preserving the recipient it was addressed to), or the repo's top-level `docs/sendbox/archive/`. Burn is for transient coordination chatter — acks, resolved blockers, greenlights, status pings — that the durable docs and commit history already capture. When unsure, archive: it is cheap and reversible; a burn is not. (This differs from `persist`, which promotes content into a durable doc and *then* removes the letter; archive keeps the letter in place for reference, unpromoted.)
 
 ### What stays (persist disposition exemption)
 
