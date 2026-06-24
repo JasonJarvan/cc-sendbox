@@ -87,7 +87,7 @@ read_first:                 # handoff letters only — absolute paths the recipi
 - For broadcasts, declare a supersession rule explicitly: either `until <event>` or `until superseded by <toAllActiveSessions/from-orche-...md>`.
 
 - `burn` = `git rm` (default).
-- `archive` = move to `docs/sendbox/archive/` for historical reference.
+- `archive` = move to the recipient's `to<receiver>/archive/` for historical reference (top-level `docs/sendbox/archive/` only for broadcasts / receiver-less letters).
 - `persist` = promote content into durable docs (architecture, memory, spec) via human-in-the-loop review, then burn the letter.
 
 A letter with neither frontmatter nor a single clear recipient is **malformed**.
@@ -251,7 +251,7 @@ Before terminating, scan `docs/sendbox/` for (a) letters you authored and (b) le
 | Disposition | Action |
 |---|---|
 | `burn` | `git rm <letter>` and commit (`sendbox: burn <letter> (lifecycle ended)`) |
-| `archive` | move to `docs/sendbox/archive/<letter>` |
+| `archive` | move to the recipient's `to<receiver>/archive/<letter>` (top-level `docs/sendbox/archive/` only for broadcasts / receiver-less letters) |
 | `persist` | confirm the content has been promoted to durable docs, then burn the letter (persist means *promoted-then-burned*, not *kept forever*) |
 
 ### Checkpoint 2 — at task convergence
@@ -274,7 +274,7 @@ Anti-pattern #5 (rotting unburned letters) describes the *symptom*. These checkp
 
 ### Archive-by-default for durable-value letters
 
-Before executing a `burn` at either checkpoint, judge the letter's lasting reference value. If the content outlives its task — architecture / design research, a test plan or smoke-test manual, a durable decision record, a reusable playbook — default to **archive** instead of burn: move it to `to<receiver>/archive/` (preserving the recipient it was addressed to), or the repo's top-level `docs/sendbox/archive/`. Burn is for transient coordination chatter — acks, resolved blockers, greenlights, status pings — that the durable docs and commit history already capture. When unsure, archive: it is cheap and reversible; a burn is not. (This differs from `persist`, which promotes content into a durable doc and *then* removes the letter; archive keeps the letter in place for reference, unpromoted.)
+Before executing a `burn` at either checkpoint, judge the letter's lasting reference value. If the content outlives its task — architecture / design research, a test plan or smoke-test manual, a durable decision record, a reusable playbook — default to **archive** instead of burn: move it to the recipient's `to<receiver>/archive/` (preserving where it was addressed). The top-level `docs/sendbox/archive/` is only for broadcasts / receiver-less letters. Burn is for transient coordination chatter — acks, resolved blockers, greenlights, status pings — that the durable docs and commit history already capture. When unsure, archive: it is cheap and reversible; a burn is not. (This differs from `persist`, which promotes content into a durable doc and *then* removes the letter; archive keeps the letter in place for reference, unpromoted.)
 
 ### What stays (persist disposition exemption)
 
