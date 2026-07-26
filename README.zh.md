@@ -15,13 +15,16 @@
 
 - **目录约定**：`docs/sendbox/to<角色>/` (按角色寻址，不绑 session 名)
 - **文件命名**：`handoff.md`（入场信）+ `from-<发件人>-<主题>.md`（其他）
-- **YAML frontmatter 规范**（多收件人必需）
+- **YAML frontmatter 规范**（多收件人及带路由的任务执行 handoff 必需）
 - **10 种标准 letter 类型**：handoff、plan-ready、greenlight、blocker、decisions、milestone-done、archived、promote-to-durable、broadcast、toUser
 - **2 种 handoff 模式**：child-handoff（子任务）vs inheritance-handoff（角色交接）
 - **5 种沟通模式**：含 A-12 stop-and-ask（停下来问一下再继续）
-- **7 个反模式**：实战踩坑总结
+- **9 个反模式**：实战踩坑总结
+- **配置驱动的品牌路由**：任务执行 handoff 必须记录实际收件品牌并精确选择 host policy
+- **显式绝对配置路径**：支持非默认 sendbox 布局，不猜测 framework 私有目录
+- **handoff / inherit 双向校验**：缺失、未知、冲突的品牌或路由会在执行前停止
 - **完整 lifecycle**：burn / archive / persist + 主动清理检查点（session 结束时 / 任务收敛时）
-- **27 个测试场景** 防回归
+- **36 个 outsider 测试场景** + stdlib 静态契约检查
 
 完整内容见 [`skills/sendbox-protocol/SKILL.md`](skills/sendbox-protocol/SKILL.md)（英文 —— 给 AI agent 看的，框架无关）。
 
@@ -36,7 +39,7 @@ ln -s "$(pwd)/skills/sendbox-protocol" ~/.claude/skills/sendbox-protocol
 
 下次启动 Claude Code 时它就会被识别。Claude 在合适场景会自动通过 `Skill` 工具调用 `sendbox-protocol`。
 
-未来 v0.3 计划提供 plugin 形式安装。
+未来版本可能提供 plugin 形式安装。
 
 ## 什么时候用
 
@@ -73,7 +76,8 @@ cc-sendbox/
 ├── CHANGELOG.md                           # skill 版本历史
 ├── skills/
 │   └── sendbox-protocol/
-│       └── SKILL.md                       # 主体协议（英文，给 AI agent 读）
+│       ├── SKILL.md                       # 主体协议（英文，给 AI agent 读）
+│       └── verbs.md                       # handoff / inherit 流程与 host config schema
 ├── docs/
 │   ├── HarnessStack/                      # HarnessStack 长期契约
 │   ├── RepoMem/persist/                   # 长期知识沉淀
@@ -88,15 +92,17 @@ cc-sendbox/
 │       └── toHuman/
 │           └── toUser/                    # 给用户的信（含术语表）
 └── tests/
-    └── outsider-scenarios/                # 27 个 fixture 场景（任何 SKILL 改动前手动跑一遍防回归）
+    ├── outsider-scenarios/                # 36 个 fixture 场景
+    └── test_brand_routing_contract.py     # stdlib 静态契约同步检查
 ```
 
 ## 状态
 
-- **当前版本**：v0.2.1（2026-05-16）
-- 0.2.1 新增：cleanup checkpoints —— session 结束 / 任务收敛时主动清理 letter
-- 0.2.0 新增：handoff 两种模式（child vs inheritance）
-- 0.1.0 初版：协议主体 + main agent 定位 + 跨 cwd 写规则 + framework-agnostic Interop
+- **当前版本**：v0.6.0（2026-07-26）
+- 0.6.0 新增：配置驱动的实际收件品牌与精确 route-policy 校验
+- 0.5.0 新增：有持久价值的信默认归档
+- 0.4.0 新增：可选的双层收件目录分组
+- 0.3.0 新增：handoff / inherit 主动流程
 - 详细路线图见 [`docs/RepoMem/persist/version-plan.zh.md`](docs/RepoMem/persist/version-plan.zh.md)
 - 完整变更记录见 [`CHANGELOG.md`](CHANGELOG.md)
 

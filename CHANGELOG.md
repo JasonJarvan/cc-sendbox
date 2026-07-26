@@ -4,6 +4,26 @@ All notable changes to `sendbox-protocol` (the skill in `skills/sendbox-protocol
 
 **Versioning scope**: this changelog tracks the skill body only. Repository-level changes (docs reshuffles, RepoMem captures, sendbox dogfood, CI bits) are visible via `git log` and not duplicated here.
 
+## [0.6.0] — 2026-07-26
+
+### Added — config-driven brand-compatible handoffs
+
+- Host config can now declare task-executing roles, a closed supported-brand set, strict same-brand behavior, and exact `(brand, lane, task kind)` route policies with a stable ID, route fragment, agent, and model.
+- Both verbs accept an explicit absolute host-config path for projects whose config is outside the default `docs/sendbox/` layout; an invalid explicit path is a hard error and never triggers fallback discovery.
+- Task-executing handoffs require the recipient's actual runtime brand and record it with the selected policy in YAML frontmatter.
+- Handoff renders one selected route block from config, discards untrusted routing prose from source context, and rejects it if it enters the candidate letter.
+- Inherit independently receives the actual runtime brand, re-resolves the selected policy, and stops before loading execution context or rendering Day-1 when brand or route data is missing, unknown, mismatched, or conflicting.
+- Missing default config now fails closed when the recipient may be task-executing or its classification is unknown. Generic operation is available only after an explicit, route-clean non-task-executing declaration.
+
+### Validation
+
+- Added nine outsider scenarios for missing config/brand, conflicting author context, fixed full-lane routing, inherit-time route conflict, and the explicit non-task-executing escape hatch.
+- Added dependency-free static checks that keep config-path resolution, missing-config gates, host schema, handoff frontmatter/completion criteria, and inherit parse/completion criteria synchronized.
+
+### Why minor bump
+
+This adds a host-configured routing capability while preserving protocol-generic behavior for hosts that do not declare task-executing roles. Existing non-routed letters remain valid, so the additive contract is a MINOR change.
+
 ## [0.5.0] — 2026-06-23
 
 ### Added — archive-by-default for durable-value letters
