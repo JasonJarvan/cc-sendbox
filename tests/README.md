@@ -1,6 +1,6 @@
 # Outsider regression scenarios
 
-23 historical scenarios extracted from v0.1 RED→GREEN testing rounds, grouped by capability. Manual runner — there is no automated hook (kept that way until skill change frequency justifies it).
+36 scenarios extracted from RED→GREEN testing rounds, grouped by capability. Outsider fixtures remain manually dispatched; lightweight stdlib static checks only guard documentation-surface synchronization.
 
 ## When to run
 
@@ -16,16 +16,22 @@ Skip for: typo / wording polish / pointer fixes / changelog-only edits.
 For each fixture file in `tests/outsider-scenarios/`:
 
 1. Open the file. Note the `## Prompt` section and `## Expected` section.
-2. Dispatch a fresh `general-purpose` subagent with the following message verbatim, substituting `<FIXTURE-FILE>` with the prompt section ONLY (cut at the `## Expected` heading — the subagent must not see expected answers):
+2. Dispatch a fresh general-purpose agent with the following message verbatim, substituting `<REPO_ROOT>` with the checkout root and `<FIXTURE-FILE>` with the prompt section ONLY (cut at the `## Expected` heading — the agent must not see expected answers):
 
-   > You are a fresh agent. Read only this file: `/home/zhaosheng/Codes/cc-sendbox/skills/sendbox-protocol/SKILL.md`. Do not read anything else, do not search. Then answer the scenarios below.
+   > You are a fresh agent. Read only this file: `<REPO_ROOT>/skills/sendbox-protocol/SKILL.md`. Do not read anything else, do not search. Then answer the scenarios below.
    >
    > `<FIXTURE-FILE>`
 
 3. Compare the subagent's output to the `## Expected` section. Each scenario passes iff:
    - Decision (yes/no, path, type, etc.) matches expected
    - Subagent cites the specific rule from SKILL.md that is named in expected (citation does not need to be verbatim; semantic match is enough)
-4. Tally pass rate. Target: **23/23**. Any miss is a regression — investigate before merging the change that caused it.
+4. Tally pass rate. Target: **36/36**. Any miss is a regression — investigate before merging the change that caused it.
+
+Run the static synchronization check separately:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
 
 ## Fixture files
 
@@ -37,12 +43,13 @@ For each fixture file in `tests/outsider-scenarios/`:
 | `04-hs-factory-decision.md` | HS-factory embed/skip decision | 4 | Playbook §2 decision tree (out-of-skill) |
 | `05-hs-factory-procedure.md` | HS-factory embedding mechanics | 2 | Playbook §3 checklist (out-of-skill) |
 | `06-handoff-modes.md` | child vs inheritance vs peer | 4 | Handoff modes section + Mode detection rule (added in 0.2.0) |
+| `07-brand-compatible-routing.md` | fail-closed config discovery, recipient-brand, and exact route selection | 9 | Config-driven brand routing + Anti-patterns #8–#9 + routing red flags (added in 0.6.0) |
 
-Fixtures `01`–`03` and `06` test the skill itself; `04`–`05` test `docs/sendbox/toAgent/toHarnessFactory/from-sendbox-embedding-playbook.md`. Run `04`–`05` whenever the playbook changes (separate trigger from skill changes).
+Fixtures `01`–`03` and `06`–`07` test the skill itself; `04`–`05` test `docs/sendbox/toAgent/toHarnessFactory/from-sendbox-embedding-playbook.md`. Run `04`–`05` whenever the playbook changes (separate trigger from skill changes).
 
 ## Provenance
 
-Scenarios collected from 4 subagent dispatches during 2026-05-15 → 2026-05-16:
+Scenario provenance:
 
 | Source session | Original scenarios | Fixture mapping |
 |---|---|---|
@@ -50,5 +57,7 @@ Scenarios collected from 4 subagent dispatches during 2026-05-15 → 2026-05-16:
 | v0.1 GREEN re-test | Q1–Q4 (4) | 01 (Q1,Q2) + 03 (Q3,Q4) |
 | canonical-sendbox/main-agent GREEN | Q1–Q3 + Bonus (4) | 03 |
 | HS-factory playbook GREEN | S1–S4 + P1–P2 (6) | 04 + 05 |
+| Brand-routing RED baseline | S1–S4 (4) | 07 |
+| Config-discovery challenge B1 | S5–S9 (5) | 07 |
 
-Total v0.1: 23. Added in 0.2.0: 4 (fixture 06). Cumulative: **27**.
+Total v0.1: 23. Added in 0.2.0: 4 (fixture 06). Added in 0.6.0: 9 (fixture 07). Cumulative: **36**.

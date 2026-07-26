@@ -10,11 +10,15 @@ Ships one skill — `sendbox-protocol` — distilled from a 4-day multi-agent sp
 
 - Directory layout: `docs/sendbox/to<Role>/`
 - Letter naming: `handoff.md`, `from-<sender>-<topic>.md`
-- 10 canonical letter types (handoff, plan-ready, greenlight, blocker, decisions, milestone-done, archived, repomem-merge-promotes, broadcast, toUser)
-- YAML frontmatter spec for multi-recipient letters
+- 10 canonical letter types (handoff, plan-ready, greenlight, blocker, decisions, milestone-done, archived, promote-to-durable, broadcast, toUser)
+- YAML frontmatter spec for multi-recipient letters and routed task-executing handoffs
+- Two handoff modes (bounded child work vs full responsibility inheritance)
+- Config-driven, fail-closed brand routing for task-executing handoffs
+- Explicit absolute host-config paths for non-default sendbox layouts
+- Active `handoff` and `inherit` procedures with exact route-policy validation
 - Lifecycle rules (burn / archive / persist)
 - 5 communication patterns including the A-12 **stop-and-ask** flow
-- 7 anti-patterns from real-world misuse
+- 9 anti-patterns from real-world misuse
 - 6-step Quick Start
 
 Full content: [`skills/sendbox-protocol/SKILL.md`](skills/sendbox-protocol/SKILL.md).
@@ -49,7 +53,8 @@ cc-sendbox/
 ├── README.md                              # you are here
 ├── skills/
 │   └── sendbox-protocol/
-│       └── SKILL.md                       # main artifact (~2k words)
+│       ├── SKILL.md                       # protocol contract
+│       └── verbs.md                       # handoff / inherit procedures + host config schema
 └── docs/
     └── RepoMem/
         └── persist/
@@ -59,7 +64,8 @@ cc-sendbox/
 
 ## Status
 
-- **v0.1** — protocol distilled + self-tested (RED→GREEN with fresh outsider subagents).
+- **v0.6.0** — config-driven recipient-brand routing with fail-closed handoff/inherit validation.
+- Regression coverage: 36 outsider scenarios plus stdlib documentation-contract checks.
 - Repository type: long-lived platform repo, solo scale; active recipe `superpowers-repomem` (see `docs/HarnessStack/longterm.md`).
 - Direction: see `docs/RepoMem/persist/version-plan.zh.md`.
 
