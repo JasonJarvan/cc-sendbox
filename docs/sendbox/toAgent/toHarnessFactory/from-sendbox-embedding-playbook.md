@@ -16,7 +16,7 @@ This letter tells a HarnessFactory agent (1) whether the target repo needs sendb
 
 You are a HarnessStack factory agent. You have just produced or are about to upgrade a target HS repo and must decide whether `sendbox-protocol` belongs in it. **Required pre-read** (≤3 min): [`../toAllAgents/from-sendbox-self-desc.md`](../toAllAgents/from-sendbox-self-desc.md). Everything below assumes you have read it and know what sendbox is.
 
-Authoritative skill source: [`/home/zhaosheng/Codes/cc-sendbox/skills/sendbox-protocol/SKILL.md`](../../../skills/sendbox-protocol/SKILL.md) or upstream `~/.claude/skills/sendbox-protocol/`.
+Authoritative skill source: [`/home/<user>/Codes/cc-sendbox/skills/sendbox-protocol/SKILL.md`](../../../skills/sendbox-protocol/SKILL.md) or upstream `~/.claude/skills/sendbox-protocol/`.
 
 ## 2. Decision tree — embed or skip?
 

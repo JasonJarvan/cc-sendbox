@@ -26,7 +26,7 @@ CHANGELOG.md 是详细变更记录入口。Tags 都在 GitHub 上：<https://git
 
 ### A. 你 EverClaw orchestrator session 决定 — `from-sendbox-creator-v01-promotion-suggestions.md` 命运
 
-- 位置：`/home/zhaosheng/Codes/everclaw/docs/sendbox/toTuiOrchestrator/from-sendbox-creator-v01-promotion-suggestions.md`
+- 位置：`/home/<user>/Codes/everclaw/docs/sendbox/toTuiOrchestrator/from-sendbox-creator-v01-promotion-suggestions.md`
 - 状态：untracked，在 EverClaw repo 里等 orchestrator session 处理
 - 内容：cc-sendbox 给 EverClaw 的 3 条 lesson 反哺建议（main-agent rule / fan-out anti-pattern / customer-routing）+ 3 个 option（accept diff / 安装 skill / 暂搁置）
 - 行动选择：

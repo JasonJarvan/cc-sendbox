@@ -18,7 +18,7 @@ For each fixture file in `tests/outsider-scenarios/`:
 1. Open the file. Note the `## Prompt` section and `## Expected` section.
 2. Dispatch a fresh `general-purpose` subagent with the following message verbatim, substituting `<FIXTURE-FILE>` with the prompt section ONLY (cut at the `## Expected` heading — the subagent must not see expected answers):
 
-   > You are a fresh agent. Read only this file: `/home/zhaosheng/Codes/cc-sendbox/skills/sendbox-protocol/SKILL.md`. Do not read anything else, do not search. Then answer the scenarios below.
+   > You are a fresh agent. Read only this file: `/home/<user>/Codes/cc-sendbox/skills/sendbox-protocol/SKILL.md`. Do not read anything else, do not search. Then answer the scenarios below.
    >
    > `<FIXTURE-FILE>`
 
